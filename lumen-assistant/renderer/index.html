@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumen</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <section id="mainView" class="main-view">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark"></div>
+            <div>
+              <h1>Lumen</h1>
+              <p id="statusText">Esperando</p>
+            </div>
+          </div>
+          <div class="top-actions">
+            <button id="widgetBtn" class="icon-btn" title="Cambiar a widget">Widget</button>
+            <button id="settingsBtn" class="icon-btn" title="Configuración">Config</button>
+          </div>
+        </header>
+
+        <section class="content-grid">
+          <aside class="side-panel" id="sidePanel">
+            <section class="panel-block">
+              <h2>Accesos</h2>
+              <div class="quick-grid">
+                <button data-command="abre youtube">YouTube</button>
+                <button data-command="abre spotify">Spotify</button>
+                <button data-command="abre discord">Discord</button>
+                <button data-command="toma una captura de pantalla">Captura</button>
+                <button data-command="dime la fecha y hora exacta">Hora</button>
+                <button data-command="crea una nota que diga ">Nota</button>
+              </div>
+            </section>
+
+            <section class="panel-block command-list" id="commandList"></section>
+          </aside>
+
+          <section class="chat-panel">
+            <div class="status-strip">
+              <span id="apiState">IA local/fallback</span>
+              <span id="voiceState">Voz activa</span>
+            </div>
+            <div id="chatLog" class="chat-log" aria-live="polite"></div>
+            <form id="chatForm" class="composer">
+              <input id="chatInput" type="text" autocomplete="off" placeholder="Habla o escribe a Lumen..." />
+              <button id="micBtn" type="button" title="Micrófono">Mic</button>
+              <button id="voiceBtn" type="button" title="Voz">Voz</button>
+              <button id="clearBtn" type="button" title="Limpiar chat">Limpiar</button>
+              <button type="submit">Enviar</button>
+            </form>
+          </section>
+
+          <aside class="settings-panel hidden" id="settingsPanel"></aside>
+        </section>
+      </section>
+
+      <section id="widgetView" class="widget-view hidden">
+        <button id="widgetOrb" class="widget-orb" title="Abrir Lumen">
+          <span class="orb-ring"></span>
+          <span class="orb-core"></span>
+        </button>
+        <div class="widget-copy">
+          <strong>Lumen</strong>
+          <span id="widgetStatus">Esperando</span>
+          <small id="widgetLine">Listo</small>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>

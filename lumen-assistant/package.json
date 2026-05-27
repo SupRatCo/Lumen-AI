@@ -1,0 +1,41 @@
+{
+  "name": "lumen-assistant",
+  "version": "0.1.0",
+  "description": "Lumen, un asistente IA de escritorio para Windows inspirado en Jarvis, modular y seguro.",
+  "main": "src/main.js",
+  "author": "Lumen",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder",
+    "check": "node scripts/check.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "openai": "^4.77.0",
+    "screenshot-desktop": "^1.15.1"
+  },
+  "devDependencies": {
+    "electron": "^42.3.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.lumen.assistant",
+    "productName": "Lumen",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "data/**/*",
+      "package.json",
+      ".env.example",
+      "README.md"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

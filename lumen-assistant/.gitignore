@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+npm-debug.log*
+data/logs/*.log
+data/screenshots/*.png
+data/notes/*.txt
+data/memory/*.json
+!data/**/.gitkeep
