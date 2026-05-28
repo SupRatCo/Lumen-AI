@@ -12,8 +12,8 @@
     "check": "node scripts/check.js"
   },
   "dependencies": {
-    "dotenv": "^16.4.7",
-    "openai": "^4.77.0",
+    "dotenv": "^16.6.1",
+    "openai": "^4.104.0",
     "screenshot-desktop": "^1.15.1"
   },
   "devDependencies": {

@@ -12,6 +12,8 @@ export function createMessage(role, content) {
 }
 
 export function appendMessage(container, role, content) {
-  container.appendChild(createMessage(role, content));
+  const message = createMessage(role, content);
+  container.appendChild(message);
   container.scrollTop = container.scrollHeight;
+  return message;
 }

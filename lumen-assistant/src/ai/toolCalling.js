@@ -66,9 +66,15 @@ async function executeIntent(routed, context = {}) {
     case "chat": {
       const fallback = fallbackChat(routed.payload.text);
       if (fallback) return { ok: true, message: fallback };
-      const history = readHistory()
-        .filter((message) => message.role === "user" || message.role === "assistant")
-        .slice(-12);
+      let history = Array.isArray(context.history)
+        ? context.history.filter((message) => message.role === "user" || message.role === "assistant").slice(-12)
+        : readHistory()
+          .filter((message) => message.role === "user" || message.role === "assistant")
+          .slice(-12);
+      const lastHistoryItem = history[history.length - 1];
+      if (lastHistoryItem && lastHistoryItem.role === "user" && lastHistoryItem.content === routed.payload.text) {
+        history = history.slice(0, -1);
+      }
       return askAI([...history, { role: "user", content: routed.payload.text }]);
     }
     default:

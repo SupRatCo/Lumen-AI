@@ -19,7 +19,7 @@ Copia `.env.example` a `.env` y completa tu clave si quieres usar IA online:
 
 ```env
 OPENAI_API_KEY=put_your_key_here
-AI_MODEL=gpt-4.1-mini
+AI_MODEL=gpt-5.5
 ```
 
 No subas tu `.env` real al repositorio.

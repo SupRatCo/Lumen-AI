@@ -9,10 +9,14 @@ const validSendEvents = new Set([
   "lumen:mode"
 ]);
 
-contextBridge.exposeInMainWorld("lumen", {
+const lumenBridge = {
+  chat: (message, history = []) => ipcRenderer.invoke("lumen:chat", { message, history }),
   sendMessage: (text) => ipcRenderer.invoke("lumen:send-message", text),
   runCommand: (text) => ipcRenderer.invoke("lumen:run-command", text),
   setMode: (mode) => ipcRenderer.invoke("lumen:set-mode", mode),
+  switchToWidget: () => ipcRenderer.invoke("lumen:switch-to-widget"),
+  showMainWindow: () => ipcRenderer.invoke("lumen:show-main-window"),
+  hideMainWindow: () => ipcRenderer.invoke("lumen:hide-main-window"),
   getSettings: () => ipcRenderer.invoke("lumen:get-settings"),
   updateSettings: (partial) => ipcRenderer.invoke("lumen:update-settings", partial),
   listNotes: () => ipcRenderer.invoke("lumen:list-notes"),
@@ -27,4 +31,12 @@ contextBridge.exposeInMainWorld("lumen", {
     ipcRenderer.on(channel, listener);
     return () => ipcRenderer.removeListener(channel, listener);
   }
+};
+
+contextBridge.exposeInMainWorld("lumen", lumenBridge);
+contextBridge.exposeInMainWorld("lumenAPI", {
+  chat: lumenBridge.chat,
+  switchToWidget: lumenBridge.switchToWidget,
+  showMainWindow: lumenBridge.showMainWindow,
+  hideMainWindow: lumenBridge.hideMainWindow
 });

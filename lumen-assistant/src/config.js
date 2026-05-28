@@ -7,7 +7,7 @@ dotenv.config({ path: paths.envFile });
 const config = {
   ai: {
     apiKey: process.env.OPENAI_API_KEY || "",
-    model: process.env.AI_MODEL || "gpt-4.1-mini"
+    model: process.env.AI_MODEL || "gpt-5.5"
   },
   features: {
     voice: process.env.ENABLE_VOICE !== "false",

@@ -34,7 +34,8 @@ const state = {
   selectedVoice: "",
   voiceEnabled: true,
   recognizing: false,
-  recognition: null
+  recognition: null,
+  history: []
 };
 
 function applyViewMode(mode) {
@@ -98,15 +99,22 @@ async function sendCommand(text, options = {}) {
   if (!options.silentUser) appendMessage(els.chatLog, "user", clean);
   setStatus("Pensando");
   els.chatInput.value = "";
+  state.history.push({ role: "user", content: clean });
+  state.history = state.history.slice(-20);
+  const thinkingElement = appendMessage(els.chatLog, "assistant", "Pensando...");
+  const thinkingBody = thinkingElement.querySelector(".message-body");
 
   try {
-    const result = await window.lumen.sendMessage(clean);
-    appendMessage(els.chatLog, "assistant", result.message);
-    speak(result.message);
+    const result = await window.lumenAPI.chat(clean, state.history);
+    const reply = result.text || result.message || "No recibí respuesta.";
+    thinkingBody.textContent = reply;
+    state.history.push({ role: "assistant", content: reply });
+    state.history = state.history.slice(-20);
+    speak(reply);
     setStatus(result.ok ? "Esperando" : "Error");
   } catch (error) {
     const message = "Tuve un problema procesando ese comando.";
-    appendMessage(els.chatLog, "assistant", message);
+    thinkingBody.textContent = message;
     window.lumen.logRendererError(error.message);
     setStatus("Error");
   }
@@ -176,9 +184,9 @@ function bindEvents() {
     els.chatLog.innerHTML = "";
     appendMessage(els.chatLog, "assistant", "Chat limpio. Sigo listo.");
   });
-  els.widgetBtn.addEventListener("click", () => window.lumen.setMode("widget"));
+  els.widgetBtn.addEventListener("click", () => window.lumenAPI.switchToWidget());
   els.settingsBtn.addEventListener("click", () => els.settingsPanel.classList.toggle("hidden"));
-  els.widgetOrb.addEventListener("click", () => window.lumen.setMode("main"));
+  els.widgetOrb.addEventListener("click", () => window.lumenAPI.showMainWindow());
 
   document.addEventListener("click", (event) => {
     const command = event.target && event.target.dataset ? event.target.dataset.command : "";
@@ -229,8 +237,10 @@ async function initSettings() {
   for (const message of appState.history || []) {
     if (message.role === "user" || message.role === "assistant") {
       appendMessage(els.chatLog, message.role, message.content);
+      state.history.push({ role: message.role, content: message.content });
     }
   }
+  state.history = state.history.slice(-20);
   if (!els.chatLog.children.length) {
     appendMessage(els.chatLog, "assistant", "Hola, soy Lumen. Puedo ayudarte por texto, voz o comandos locales.");
   }
